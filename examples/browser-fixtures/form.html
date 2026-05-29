@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Windows Control Runner Form Fixture</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; max-width: 760px; }
+    label { display: block; margin: 14px 0 6px; }
+    input, select, textarea, button { font: inherit; padding: 8px; min-width: 320px; }
+    button { min-width: 120px; margin-top: 16px; }
+    #result { margin-top: 24px; padding: 12px; border: 1px solid #999; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Form Fixture</h1>
+  <form id="fixture-form">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="off">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="off">
+
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option value="browser">Browser automation</option>
+      <option value="windows">Windows control</option>
+      <option value="recipe">Recipe reuse</option>
+    </select>
+
+    <label>
+      <input id="agree" name="agree" type="checkbox" value="yes">
+      Confirm test data
+    </label>
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="4"></textarea>
+
+    <button id="submit" type="submit">Submit</button>
+  </form>
+  <div id="result" data-submitted="false">Waiting for submission</div>
+
+  <script>
+    document.getElementById('fixture-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      data.agree = document.getElementById('agree').checked ? 'yes' : 'no';
+      const result = document.getElementById('result');
+      result.dataset.submitted = 'true';
+      result.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

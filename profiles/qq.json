@@ -1,0 +1,37 @@
+{
+  "appId": "qq",
+  "displayName": "QQ",
+  "windowMatch": {
+    "processNames": ["QQ", "TIM", "QQNT"],
+    "titleIncludes": ["QQ"]
+  },
+  "inputPolicy": {
+    "text": "clipboard_ctrl_v",
+    "enterAsSend": false
+  },
+  "targets": {
+    "message_input": {
+      "name": "message_input",
+      "risk": "low",
+      "uia": [
+        { "nameIncludes": ["输入", "消息"], "controlTypes": ["编辑", "Edit"] },
+        { "idIncludes": ["input", "chat"], "controlTypes": ["编辑", "Edit"] }
+      ],
+      "cacheKeys": ["qq.input"],
+      "xy": { "x": 200, "y": 700 }
+    },
+    "send_button": {
+      "name": "send_button",
+      "risk": "high",
+      "uia": [
+        { "nameIncludes": ["发送", "Send"], "controlTypes": ["按钮", "Button"] }
+      ],
+      "cacheKeys": ["qq.send"],
+      "xy": { "x": 1800, "y": 800 }
+    }
+  },
+  "riskPolicy": {
+    "send_button": "high",
+    "press_enter": "medium"
+  }
+}

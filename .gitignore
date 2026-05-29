@@ -1,0 +1,32 @@
+﻿# Dependencies
+node_modules/
+
+# Generated runtime data
+runs/
+captures/
+downloads/
+dist/
+memory/
+
+# Browser profile: may contain cookies/login state
+.edge-cdp-profile/
+
+# Local caches and temp files
+.wcuc_cache.json
+$null
+.tmp_*
+srv.js
+*.log
+*.tmp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

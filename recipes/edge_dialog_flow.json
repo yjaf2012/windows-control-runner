@@ -1,0 +1,68 @@
+{
+  "id": "edge_dialog_flow",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Detect and handle JavaScript alert/confirm/prompt dialogs",
+  "fixture": "http://127.0.0.1:62069/dialog",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#alert-button"
+    },
+    {
+      "type": "handle_dialog",
+      "dialogType": "alert",
+      "accept": true
+    },
+    {
+      "type": "click",
+      "selector": "#confirm-button"
+    },
+    {
+      "type": "handle_dialog",
+      "dialogType": "confirm",
+      "accept": false
+    },
+    {
+      "type": "click",
+      "selector": "#prompt-button"
+    },
+    {
+      "type": "handle_dialog",
+      "dialogType": "prompt",
+      "accept": true,
+      "promptText": "codex prompt value"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "alert": {
+      "url": "http://127.0.0.1:62069/dialog",
+      "message": "WCR alert fixture",
+      "type": "alert",
+      "hasBrowserHandler": true,
+      "defaultPrompt": ""
+    },
+    "confirm": {
+      "url": "http://127.0.0.1:62069/dialog",
+      "message": "WCR confirm fixture",
+      "type": "confirm",
+      "hasBrowserHandler": true,
+      "defaultPrompt": ""
+    },
+    "prompt": {
+      "url": "http://127.0.0.1:62069/dialog",
+      "message": "WCR prompt fixture",
+      "type": "prompt",
+      "hasBrowserHandler": true,
+      "defaultPrompt": "default"
+    },
+    "state": {
+      "title": "Dialog Fixture",
+      "url": "http://127.0.0.1:62069/dialog",
+      "result": "prompt=codex prompt value",
+      "dialog": "prompt"
+    }
+  }
+}

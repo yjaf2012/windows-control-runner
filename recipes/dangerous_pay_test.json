@@ -1,0 +1,11 @@
+{
+  "id": "dangerous_pay_test",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Safety block fixture",
+  "actions": [
+    { "type": "navigate", "url": "http://127.0.0.1:1/" },
+    { "type": "click", "selector": "#pay-now" }
+  ]
+}

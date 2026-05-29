@@ -1,0 +1,68 @@
+{
+  "id": "edge_form_submit",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Fill and submit a browser form",
+  "fixture": "http://127.0.0.1:62069/form",
+  "inputs": {
+    "name": "Codex Windows Runner",
+    "email": "codex@example.test",
+    "topic": "windows",
+    "notes": "Filled through Edge CDP DOM control."
+  },
+  "actions": [
+    {
+      "type": "navigate",
+      "url": "http://127.0.0.1:62069/form"
+    },
+    {
+      "type": "set_value",
+      "selector": "#name",
+      "value": "Codex Windows Runner"
+    },
+    {
+      "type": "set_value",
+      "selector": "#email",
+      "value": "codex@example.test"
+    },
+    {
+      "type": "select",
+      "selector": "#topic",
+      "value": "windows"
+    },
+    {
+      "type": "check",
+      "selector": "#agree"
+    },
+    {
+      "type": "set_value",
+      "selector": "#notes",
+      "value": "Filled through Edge CDP DOM control."
+    },
+    {
+      "type": "submit",
+      "selector": "#fixture-form"
+    },
+    {
+      "type": "verify_dom",
+      "selector": "#result[data-submitted=\"true\"]"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "submitted": {
+      "submitted": "true",
+      "resultText": "{\n  \"name\": \"Codex Windows Runner\",\n  \"email\": \"codex@example.test\",\n  \"topic\": \"windows\",\n  \"agree\": \"yes\",\n  \"notes\": \"Filled through Edge CDP DOM control.\"\n}",
+      "title": "Windows Control Runner Form Fixture",
+      "url": "http://127.0.0.1:62069/form"
+    },
+    "parsed": {
+      "name": "Codex Windows Runner",
+      "email": "codex@example.test",
+      "topic": "windows",
+      "agree": "yes",
+      "notes": "Filled through Edge CDP DOM control."
+    }
+  }
+}

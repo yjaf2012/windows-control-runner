@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+/**
+ * codex-mcp.cjs — Minimal JSON-RPC stdio MCP Server 骨架
+ * 适配 Codex MCP 协议，暴露 observe / run_plan / verify_before_send
+ *
+ * 启动: node src/adapters/codex-mcp.cjs
+ * 自检: node src/adapters/codex-mcp.cjs --self-test
+ */
+const core = require('../core.cjs');
+
+// ─── JSON-RPC 协议 ────────────────────────────────────────────
+
+function jsonRpcError(id, code, message, data) {
+  return JSON.stringify({ jsonrpc: '2.0', id, error: { code, message, data } });
+}
+
+function jsonRpcResult(id, result) {
+  return JSON.stringify({ jsonrpc: '2.0', id, result });
+}
+
+// ─── MCP Server ───────────────────────────────────────────────
+
+const requestHandlers = {
+  // tools/list — 列出可用工具
+  'tools/list': (params, id) => {
+    return jsonRpcResult(id, {
+      tools: [
+        {
+          name: 'observe',
+          description: '截图 + 读取前景窗口 UIA 信息。返回截图路径、时间戳、窗口名称和 UIA 元素列表。',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              label: { type: 'string', description: '截图标签（可选）', default: 'observe' }
+            }
+          }
+        },
+        {
+          name: 'run_plan',
+          description: '执行动作计划。支持 observe/capture/focus_window/click_xy/paste_text/press_key/wait/cache_point/click_cached/verify_before_send。高风险动作（send/publish/pay/delete）需要 confirmed=true。',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              actions: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    type: { type: 'string', description: '动作类型' },
+                    x: { type: 'number' },
+                    y: { type: 'number' },
+                    text: { type: 'string' },
+                    key: { type: 'string' },
+                    name: { type: 'string' },
+                    ms: { type: 'number' },
+                    label: { type: 'string' }
+                  },
+                  required: ['type']
+                }
+              },
+              dryRun: { type: 'boolean', default: false },
+              confirmed: { type: 'boolean', default: false }
+            },
+            required: ['actions']
+          }
+        },
+        {
+          name: 'verify_before_send',
+          description: '发送前确认上下文。需提供 confirmed=true、activeWindow、contact、messagePreview、screenshotPath 等确认信息。',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              confirmed: { type: 'boolean', default: false },
+              activeWindow: { type: 'string' },
+              contact: { type: 'string' },
+              messagePreview: { type: 'string' },
+              screenshotPath: { type: 'string' }
+            },
+            required: ['confirmed']
+          }
+        }
+      ]
+    });
+  },
+
+  // tools/call — 调用工具
+  'tools/call': (params, id) => {
+    const { name, arguments: args } = params || {};
+    if (!name) return jsonRpcError(id, -32602, 'Missing tool name');
+
+    try {
+      let result;
+      switch (name) {
+        case 'observe':
+          result = core.observe(args && args.label);
+          break;
+        case 'run_plan':
+          result = core.runPlan(args && args.actions || [], { dryRun: !!(args && args.dryRun), confirmed: !!(args && args.confirmed) });
+          break;
+        case 'verify_before_send':
+          result = core.verifyBeforeSend(args || {});
+          break;
+        default:
+          return jsonRpcError(id, -32601, `Unknown tool: ${name}`);
+      }
+      return jsonRpcResult(id, result);
+    } catch (e) {
+      return jsonRpcError(id, -32603, e.message);
+    }
+  },
+
+  // ping / health
+  'ping': (params, id) => {
+    return jsonRpcResult(id, { status: 'ok', version: '1.0.0' });
+  }
+};
+
+function handleRequest(line) {
+  let req;
+  try {
+    req = JSON.parse(line);
+  } catch {
+    console.error(JSON.stringify({ jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' } }));
+    return;
+  }
+  const handler = requestHandlers[req.method];
+  if (handler) {
+    const response = handler(req.params, req.id);
+    if (response) console.log(response);
+  } else {
+    if (req.id != null) {
+      console.log(jsonRpcError(req.id, -32601, `Method not found: ${req.method}`));
+    }
+  }
+}
+
+// ─── 自检模式 ──────────────────────────────────────────────────
+
+function selfTest() {
+  console.log('=== Codex MCP Adapter — Self Test ===\n');
+
+  // 1. tools/list
+  console.log('--- tools/list ---');
+  const listResp = JSON.parse(requestHandlers['tools/list']({}, 1));
+  console.log(`  Tools count: ${listResp.result.tools.length}`);
+  listResp.result.tools.forEach(t => console.log(`  - ${t.name}: ${t.description.slice(0, 60)}...`));
+
+  // 2. run_plan dryRun
+  console.log('\n--- run_plan (dryRun) ---');
+  const planResp = JSON.parse(requestHandlers['tools/call']({
+    name: 'run_plan',
+    arguments: {
+      actions: [
+        { type: 'observe' },
+        { type: 'wait', ms: 100 },
+        { type: 'dump_uia' },
+        { type: 'capture', label: 'test' }
+      ],
+      dryRun: true
+    }
+  }, 2));
+  console.log(`  Actions executed: ${planResp.result.length}`);
+  planResp.result.forEach((r, i) => console.log(`  [${i}] ${r.action.type}: ${r.result}`));
+
+  // 3. verify_before_send — not confirmed
+  console.log('\n--- verify_before_send (not confirmed) ---');
+  const verifyFail = core.verifyBeforeSend({ activeWindow: 'WeChat', contact: 'Test', messagePreview: 'Hello', confirmed: false });
+  console.log(`  ok: ${verifyFail.ok}, reason: ${verifyFail.reason}`);
+
+  // 4. verify_before_send — confirmed
+  console.log('\n--- verify_before_send (confirmed) ---');
+  const verifyOk = core.verifyBeforeSend({ activeWindow: 'WeChat', contact: 'Test', messagePreview: 'Hello', confirmed: true });
+  console.log(`  ok: ${verifyOk.ok}, context: activeWindow=${verifyOk.context.activeWindow}, contact=${verifyOk.context.contact}`);
+
+  // 5. classifyRisk
+  console.log('\n--- classifyRisk ---');
+  const riskSend = core.classifyRisk({ type: 'send' });
+  console.log(`  send action: ${riskSend.level} — ${riskSend.reason}`);
+  const riskObs = core.classifyRisk({ type: 'observe' });
+  console.log(`  observe action: ${riskObs.level} — ${riskObs.reason}`);
+  const riskPlan = core.classifyRisk([{ type: 'observe' }, { type: 'paste_text', text: 'hi' }, { type: 'click_cached', name: 'send_button' }]);
+  console.log(`  plan risk: ${riskPlan.level}, reasons: ${riskPlan.reasons.length}`);
+
+  // 6. gridvision
+  console.log('\n--- gridvision ---');
+  const cell = core.gridvision.pointFromCell('R35C7');
+  console.log(`  R35C7 -> (${cell.x}, ${cell.y})`);
+
+  console.log('\n=== Self test PASSED ===');
+}
+
+// ─── 启动 ───────────────────────────────────────────────────────
+
+if (process.argv.includes('--self-test')) {
+  selfTest();
+} else if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`Codex MCP Adapter for Windows Computer Use Core V1
+Usage:
+  node src/adapters/codex-mcp.cjs            启动 MCP server (JSON-RPC stdio)
+  node src/adapters/codex-mcp.cjs --self-test 运行自检
+  node src/adapters/codex-mcp.cjs --help      帮助
+`);
+  process.exit(0);
+} else {
+  // MCP stdio server mode
+  const readline = require('readline');
+  const rl = readline.createInterface({ input: process.stdin });
+  rl.on('line', (line) => {
+    if (line.trim()) handleRequest(line.trim());
+  });
+  process.stdin.on('end', () => process.exit(0));
+}

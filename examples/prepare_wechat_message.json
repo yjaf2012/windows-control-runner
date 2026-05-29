@@ -1,0 +1,82 @@
+{
+  "description": "微信准备发送消息示例 — 只到发送前截图，不自动发送",
+  "app": "wechat",
+  "notes": [
+    "运行前请先用 cache-set 缓存 wechat.taskbar、wechat.search、wechat.input 的坐标",
+    "V1 只做到 prepare 模式 — 最后一步是截图验证，不点击发送",
+    "发送前人工确认截图"
+  ],
+  "actions": [
+    {
+      "type": "capture",
+      "label": "wechat_before_activate"
+    },
+    {
+      "type": "click_cached",
+      "name": "wechat.taskbar"
+    },
+    {
+      "type": "wait",
+      "ms": 800
+    },
+    {
+      "type": "click_cached",
+      "name": "wechat.search"
+    },
+    {
+      "type": "wait",
+      "ms": 150
+    },
+    {
+      "type": "press_key",
+      "key": ["ctrl", "a"]
+    },
+    {
+      "type": "paste_text",
+      "text": "A初醒"
+    },
+    {
+      "type": "wait",
+      "ms": 800
+    },
+    {
+      "type": "click_xy",
+      "x": 735,
+      "y": 320,
+      "note": "点击搜索结果中的联系人，实际坐标需根据屏幕分辨率调整"
+    },
+    {
+      "type": "wait",
+      "ms": 800
+    },
+    {
+      "type": "click_cached",
+      "name": "wechat.input"
+    },
+    {
+      "type": "wait",
+      "ms": 150
+    },
+    {
+      "type": "paste_text",
+      "text": "你好！这是 Windows Computer Use Core V1 发送的测试消息（准备阶段）"
+    },
+    {
+      "type": "wait",
+      "ms": 300
+    },
+    {
+      "type": "capture",
+      "label": "wechat_before_send"
+    },
+    {
+      "type": "verify_before_send",
+      "ctx": {
+        "confirmed": false,
+        "activeWindow": "WeChat",
+        "contact": "A初醒",
+        "messagePreview": "你好！这是 Windows Computer Use Core V1 发送的测试消息（准备阶段）"
+      }
+    }
+  ]
+}

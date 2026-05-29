@@ -1,0 +1,32 @@
+{
+  "id": "edge_permission_detect",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Detect browser permission prompt/result and mark human handoff if needed",
+  "fixture": "http://127.0.0.1:62069/permission",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#geo-button"
+    },
+    {
+      "type": "wait_for_permission_result",
+      "timeoutMs": 2200
+    },
+    {
+      "type": "human_handoff_if",
+      "condition": "permission prompt or denied/blocked"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "requiresHuman": true,
+    "state": {
+      "title": "Permission Fixture",
+      "url": "http://127.0.0.1:62069/permission",
+      "permission": "not-requested",
+      "result": "Waiting"
+    }
+  }
+}

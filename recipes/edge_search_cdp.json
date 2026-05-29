@@ -1,0 +1,39 @@
+{
+  "id": "edge_search_cdp",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Search web and verify DOM state",
+  "inputs": {
+    "keyword": "Codex Windows browser control",
+    "searchUrl": "https://www.bing.com/search?q=Codex%20Windows%20browser%20control"
+  },
+  "actions": [
+    {
+      "type": "launch_edge_cdp",
+      "port": 9222
+    },
+    {
+      "type": "new_page",
+      "url": "https://www.bing.com/search?q=Codex%20Windows%20browser%20control"
+    },
+    {
+      "type": "dom_eval",
+      "expression": "location/title/search box verification"
+    },
+    {
+      "type": "observe",
+      "saveAs": "after"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "state": {
+      "url": "https://www.bing.com/search?q=Codex%20Windows%20browser%20control",
+      "title": "Codex Windows browser control - 搜索",
+      "readyState": "complete",
+      "hasSearchBox": true,
+      "bodyText": "跳至内容\n辅助功能反馈\nCodex Windows browser control\nRewards\n全部搜索视频图片地图资讯COPILOT\n更多\n约 8,060 个结果\nchatgpt.com\nhttps://chatgpt.com\nCodex Desktop App | Code with the Codex App\n广告\nDelegate tasks to Codex in the cloud and keep building locally. Try the Codex App today. Work with Codex across your dev workflow: IDE, GitHub, and cloud agents in one app.\n\nHelp on any task with AI · ChatGPT fits your needs · Explore ChatGPT Search · Join millions of users\n\nTypes: Learn something new, Dive into a hobby, Answer comple"
+    }
+  }
+}

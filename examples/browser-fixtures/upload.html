@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Windows Control Runner Upload Fixture</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; max-width: 760px; }
+    input, button { font: inherit; padding: 8px; }
+    #result { margin-top: 24px; padding: 12px; border: 1px solid #999; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Upload Fixture</h1>
+  <input id="file" type="file">
+  <button id="submit" type="button">Submit Upload</button>
+  <div id="result" data-uploaded="false">Waiting for file</div>
+
+  <script>
+    document.getElementById('submit').addEventListener('click', () => {
+      const file = document.getElementById('file').files[0];
+      const result = document.getElementById('result');
+      if (!file) {
+        result.textContent = 'No file selected';
+        result.dataset.uploaded = 'false';
+        return;
+      }
+      result.dataset.uploaded = 'true';
+      result.textContent = JSON.stringify({ name: file.name, size: file.size, type: file.type || 'unknown' }, null, 2);
+    });
+  </script>
+</body>
+</html>

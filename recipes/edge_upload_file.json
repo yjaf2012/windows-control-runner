@@ -1,0 +1,44 @@
+{
+  "id": "edge_upload_file",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Set browser file input and submit upload fixture",
+  "fixture": "http://127.0.0.1:62069/upload",
+  "inputs": {
+    "filePath": "D:\\Codex\\windows-control-runner\\examples\\browser-fixtures\\sample-upload.txt"
+  },
+  "actions": [
+    {
+      "type": "navigate",
+      "url": "http://127.0.0.1:62069/upload"
+    },
+    {
+      "type": "set_file_input",
+      "selector": "#file",
+      "filePath": "D:\\Codex\\windows-control-runner\\examples\\browser-fixtures\\sample-upload.txt"
+    },
+    {
+      "type": "click",
+      "selector": "#submit"
+    },
+    {
+      "type": "verify_dom",
+      "selector": "#result[data-uploaded=\"true\"]"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "uploaded": {
+      "uploaded": "true",
+      "resultText": "{\n  \"name\": \"sample-upload.txt\",\n  \"size\": 43,\n  \"type\": \"text/plain\"\n}",
+      "title": "Windows Control Runner Upload Fixture",
+      "url": "http://127.0.0.1:62069/upload"
+    },
+    "parsed": {
+      "name": "sample-upload.txt",
+      "size": 43,
+      "type": "text/plain"
+    }
+  }
+}

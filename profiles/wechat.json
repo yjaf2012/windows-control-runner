@@ -1,0 +1,47 @@
+{
+  "appId": "wechat",
+  "displayName": "WeChat / 微信",
+  "windowMatch": {
+    "processNames": ["Weixin", "WeChat", "WeChatAppEx"],
+    "titleIncludes": ["微信", "WeChat"]
+  },
+  "inputPolicy": {
+    "text": "clipboard_ctrl_v",
+    "enterAsSend": false
+  },
+  "targets": {
+    "search_box": {
+      "name": "search_box",
+      "risk": "low",
+      "uia": [
+        { "nameIncludes": ["搜索", "搜索"], "controlTypes": ["编辑", "Edit"] },
+        { "idIncludes": ["search"], "controlTypes": ["编辑", "Edit"] }
+      ],
+      "cacheKeys": ["wechat.search"],
+      "xy": { "x": 100, "y": 100 }
+    },
+    "message_input": {
+      "name": "message_input",
+      "risk": "low",
+      "uia": [
+        { "nameIncludes": ["输入", "输入消息"], "controlTypes": ["编辑", "Edit"] },
+        { "nameIncludes": ["message", "input"], "controlTypes": ["编辑", "Edit"] }
+      ],
+      "cacheKeys": ["wechat.input"],
+      "xy": { "x": 200, "y": 800 }
+    },
+    "send_button": {
+      "name": "send_button",
+      "risk": "high",
+      "uia": [
+        { "nameIncludes": ["发送", "Send"], "controlTypes": ["按钮", "Button"] }
+      ],
+      "cacheKeys": ["wechat.send"],
+      "xy": { "x": 1800, "y": 850 }
+    }
+  },
+  "riskPolicy": {
+    "send_button": "high",
+    "press_enter": "medium"
+  }
+}

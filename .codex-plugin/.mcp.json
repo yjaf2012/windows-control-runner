@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "windows-control-runner": {
+      "command": "node",
+      "args": ["../src/adapters/codex-mcp.cjs"],
+      "env": {}
+    }
+  }
+}

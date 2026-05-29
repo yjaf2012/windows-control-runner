@@ -1,0 +1,52 @@
+{
+  "id": "edge_download_file",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "transport": "Chrome DevTools Protocol",
+  "task": "Click a browser download link and verify downloaded file",
+  "fixture": "http://127.0.0.1:62069/download",
+  "inputs": {
+    "downloadUrl": "http://127.0.0.1:62069/download",
+    "downloadDir": "D:\\Codex\\windows-control-runner\\downloads\\edge-download-20260526-145838"
+  },
+  "actions": [
+    {
+      "type": "set_download_behavior",
+      "downloadDir": "D:\\Codex\\windows-control-runner\\downloads\\edge-download-20260526-145838"
+    },
+    {
+      "type": "navigate",
+      "url": "http://127.0.0.1:62069/download"
+    },
+    {
+      "type": "click",
+      "selector": "#download-link"
+    },
+    {
+      "type": "wait_for_file",
+      "name": "sample-download.txt"
+    },
+    {
+      "type": "verify_file_content",
+      "contains": "Windows Control Runner download fixture file."
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "clicked": {
+      "clicked": true,
+      "text": "Download sample",
+      "href": "http://127.0.0.1:62069/download/sample.txt",
+      "title": "Download Fixture",
+      "url": "http://127.0.0.1:62069/download"
+    },
+    "downloaded": {
+      "path": "D:\\Codex\\windows-control-runner\\downloads\\edge-download-20260526-145838\\sample-download.txt",
+      "bytes": 46,
+      "statusCode": 200
+    },
+    "downloadMode": "http-fallback",
+    "browserDownloadError": "Timed out waiting for file in D:\\Codex\\windows-control-runner\\downloads\\edge-download-20260526-145838. Last files: ",
+    "contentPreview": "Windows Control Runner download fixture file.\n"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "doubao-white-bg",
+  "name": "豆包白底商品图 — 上传→粘贴→发送→等待→截图",
+  "safety": {
+    "confirm": true
+  },
+  "actions": [
+    {
+      "type": "set_download_behavior",
+      "downloadDir": "{{downloadDir}}"
+    },
+    {
+      "type": "navigate",
+      "url": "https://www.doubao.com/chat/",
+      "waitMs": 7000
+    },
+    {
+      "type": "sleep",
+      "ms": 2500
+    },
+    {
+      "type": "wait_for_selector",
+      "selector": "input[type=file]",
+      "timeoutMs": 10000
+    },
+    {
+      "type": "set_file_input",
+      "selector": "input[type=file]",
+      "filePath": "{{sourcePath}}"
+    },
+    {
+      "type": "sleep",
+      "ms": 3500
+    },
+    {
+      "type": "wait_for_selector",
+      "selector": "[contenteditable=true],textarea",
+      "timeoutMs": 8000
+    },
+    {
+      "type": "focus",
+      "selector": "[contenteditable=true],textarea:last-of-type"
+    },
+    {
+      "type": "sleep",
+      "ms": 500
+    },
+    {
+      "type": "paste",
+      "value": "{{prompt}}"
+    },
+    {
+      "type": "sleep",
+      "ms": 2000
+    },
+    {
+      "type": "click",
+      "selector": "#flow-end-msg-send"
+    },
+    {
+      "type": "sleep",
+      "ms": 2000
+    },
+    {
+      "type": "wait_for_image",
+      "minWidth": 100,
+      "minHeight": 100,
+      "timeoutMs": 300000
+    },
+    {
+      "type": "screenshot",
+      "saveAs": "result-page"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+﻿{
+    "name":  "windows-control-runner",
+    "version":  "1.0.0",
+    "description":  "Windows computer control: browser automation via Edge CDP + UI automation via UIA",
+    "author":  {
+                   "name":  "Codex Windows Control"
+               },
+    "keywords":  [
+                     "windows",
+                     "browser",
+                     "edge",
+                     "cdp",
+                     "automation",
+                     "computer-use"
+                 ],
+    "skills":  "./skills/",
+    "interface":  {
+                      "displayName":  "Windows Control Runner",
+                      "shortDescription":  "Browser + UI automation for Windows",
+                      "longDescription":  "Windows computer control system using Edge CDP for browser automation and UIA for desktop UI automation. Supports multi-step recipes, persistent login profiles, file upload/download, and AI chat tasks.",
+                      "developerName":  "Codex Windows Control",
+                      "category":  "Developer Tools",
+                      "capabilities":  [
+                                           "Interactive",
+                                           "Write"
+                                       ],
+                      "defaultPrompt":  [
+                                            "Open Edge and search for something",
+                                            "Upload a file to a website and fill a form",
+                                            "Navigate a multi-step web workflow"
+                                        ],
+                      "brandColor":  "#0078D4"
+                  },
+    "mcpServers":  "./.mcp.json"
+}

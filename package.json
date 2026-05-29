@@ -1,0 +1,24 @@
+{
+  "name": "windows-control-runner",
+  "version": "1.0.0",
+  "description": "Windows computer control tool - Edge CDP browser automation + UI automation",
+  "main": "src/core.cjs",
+  "bin": {
+    "wcuc": "src/cli.cjs"
+  },
+  "scripts": {
+    "test": "node tests/run_all.cjs",
+    "start": "node src/cli.cjs",
+    "mcp": "node src/adapters/codex-mcp.cjs",
+    "test:smoke": "node tests/smoke.cjs",
+    "test:window": "node tests/window.test.cjs",
+    "test:profile": "node tests/profile.test.cjs"
+  },
+  "keywords": [
+    "windows",
+    "computer-use",
+    "uia",
+    "automation"
+  ],
+  "license": "MIT"
+}

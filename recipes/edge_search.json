@@ -1,0 +1,49 @@
+{
+  "id": "edge_search",
+  "version": 1,
+  "app": "Microsoft Edge",
+  "task": "Search the web from Edge address bar",
+  "strategy": "launch Edge, focus msedge window, Ctrl+L, paste Bing search URL, Enter, screenshot verify",
+  "inputs": {
+    "keyword": "Codex Windows control runner",
+    "searchUrl": "https://www.bing.com/search?q=Codex%20Windows%20control%20runner"
+  },
+  "actions": [
+    {
+      "type": "launch_app",
+      "app": "msedge",
+      "args": [
+        "about:blank"
+      ]
+    },
+    {
+      "type": "focus_window",
+      "name": "msedge"
+    },
+    {
+      "type": "observe",
+      "saveAs": "before"
+    },
+    {
+      "type": "press_key",
+      "key": "ctrl+l"
+    },
+    {
+      "type": "paste_text",
+      "text": "https://www.bing.com/search?q=Codex%20Windows%20control%20runner"
+    },
+    {
+      "type": "press_key",
+      "key": "enter"
+    },
+    {
+      "type": "observe",
+      "saveAs": "after"
+    }
+  ],
+  "verification": {
+    "method": "screenshot_and_foreground_window",
+    "expectedProcess": "msedge",
+    "expectedUrlContains": "bing.com/search"
+  }
+}
