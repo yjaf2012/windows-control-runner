@@ -1,35 +1,37 @@
-﻿{
-    "name":  "windows-control-runner",
-    "version":  "1.0.0",
-    "description":  "Windows computer control: browser automation via Edge CDP + UI automation via UIA",
-    "author":  {
-                   "name":  "Codex Windows Control"
-               },
-    "keywords":  [
-                     "windows",
-                     "browser",
-                     "edge",
-                     "cdp",
-                     "automation",
-                     "computer-use"
-                 ],
-    "skills":  "./skills/",
-    "interface":  {
-                      "displayName":  "Windows Control Runner",
-                      "shortDescription":  "Browser + UI automation for Windows",
-                      "longDescription":  "Windows computer control system using Edge CDP for browser automation and UIA for desktop UI automation. Supports multi-step recipes, persistent login profiles, file upload/download, and AI chat tasks.",
-                      "developerName":  "Codex Windows Control",
-                      "category":  "Developer Tools",
-                      "capabilities":  [
-                                           "Interactive",
-                                           "Write"
-                                       ],
-                      "defaultPrompt":  [
-                                            "Open Edge and search for something",
-                                            "Upload a file to a website and fill a form",
-                                            "Navigate a multi-step web workflow"
-                                        ],
-                      "brandColor":  "#0078D4"
-                  },
-    "mcpServers":  "./.mcp.json"
+{
+  "name": "windows-control-runner",
+  "version": "1.0.0+codex.20260602063103",
+  "description": "Windows browser and desktop automation through Edge CDP, UIA, and an LLM task runner.",
+  "author": {
+    "name": "Codex Windows Control"
+  },
+  "repository": "https://github.com/yjaf2012/windows-control-runner",
+  "keywords": [
+    "windows",
+    "browser",
+    "edge",
+    "cdp",
+    "automation",
+    "computer-use",
+    "llm-agent"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Windows Control Runner",
+    "shortDescription": "Intelligent Edge browser automation for Windows",
+    "longDescription": "Use Microsoft Edge CDP, persistent login profiles, screenshot-aware LLM planning, retries, checkpoints, and Windows UI automation to complete browser and desktop tasks from Codex.",
+    "developerName": "Codex Windows Control",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Windows browser automation to complete this web task",
+      "Open a site, fill the form, and verify the result",
+      "Observe the current Edge tab and decide the next action"
+    ],
+    "brandColor": "#0078D4"
+  }
 }
